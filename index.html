@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAZE Realty Home Loan Qualification Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VAZE Realty</span>
+      </div>
+      <a href="#calculator" class="nav-link">Start calculator</a>
+    </nav>
+
+    <section class="hero-content">
+      <p class="eyebrow">Home Loan Qualification Calculator</p>
+      <h1>Estimate what you may qualify for and what your mortgage could be.</h1>
+      <p class="hero-copy">
+        Compare FHA and conventional loan guidelines using your income, credit score,
+        monthly debts, and target home price. All calculations run locally in your browser.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#calculator">Calculate my qualification</a>
+        <a class="button button-secondary" href="#how-it-works">How it works</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="calculator" class="calculator-shell" aria-labelledby="calculator-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Basado a lo que gano</p>
+        <h2 id="calculator-heading">Loan qualification details</h2>
+        <p>Enter realistic estimates for the most useful pre-qualification snapshot.</p>
+      </div>
+
+      <form id="loan-form" class="calculator-form">
+        <fieldset>
+          <legend>Borrower profile</legend>
+          <div class="form-grid">
+            <label>
+              Credit score
+              <input type="number" id="creditScore" name="creditScore" min="300" max="850" value="680" required>
+            </label>
+
+            <label>
+              Citizenship or residency status
+              <select id="residencyStatus" name="residencyStatus" required>
+                <option value="citizen">US citizen</option>
+                <option value="resident">Legal resident</option>
+                <option value="other">Other / not sure</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Income verification</legend>
+          <div class="form-grid">
+            <label>
+              Annual income - most recent year
+              <input type="number" id="incomeYearOne" name="incomeYearOne" min="0" step="100" value="82000" required>
+            </label>
+
+            <label>
+              Annual income - prior year
+              <input type="number" id="incomeYearTwo" name="incomeYearTwo" min="0" step="100" value="78000" required>
+            </label>
+
+            <label>
+              Current monthly gross income
+              <input type="number" id="currentMonthlyIncome" name="currentMonthlyIncome" min="0" step="50" value="7000" required>
+            </label>
+
+            <label>
+              Current month pay stubs received
+              <select id="payStubStatus" name="payStubStatus" required>
+                <option value="complete">Complete</option>
+                <option value="partial">Partial</option>
+                <option value="missing">Missing</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Debt and property</legend>
+          <div class="form-grid">
+            <label>
+              Monthly liabilities
+              <input type="number" id="monthlyDebts" name="monthlyDebts" min="0" step="25" value="650" required>
+              <span class="field-hint">Credit cards, auto loans, student loans, and other recurring debts.</span>
+            </label>
+
+            <label>
+              Desired home price
+              <input type="number" id="homePrice" name="homePrice" min="0" step="1000" value="350000" required>
+            </label>
+
+            <label>
+              Available down payment
+              <input type="number" id="downPayment" name="downPayment" min="0" step="500" value="18000" required>
+            </label>
+
+            <label>
+              Estimated annual property tax rate
+              <input type="number" id="propertyTaxRate" name="propertyTaxRate" min="0" max="10" step="0.01" value="1.20" required>
+              <span class="field-hint">Use a percentage, such as 1.20 for 1.20%.</span>
+            </label>
+
+            <label>
+              Monthly homeowner insurance
+              <input type="number" id="homeInsurance" name="homeInsurance" min="0" step="10" value="150" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Calculate my qualification</button>
+          <button class="button button-secondary" type="reset">Reset example</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-live="polite" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Your estimate</p>
+        <h2 id="results-heading">Qualification results</h2>
+      </div>
+      <div id="summary" class="summary-grid"></div>
+      <div id="results" class="loan-results"></div>
+    </section>
+
+    <section id="how-it-works" class="info-section" aria-labelledby="how-heading">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-heading">Guidelines used in this calculator</h2>
+      </div>
+      <div class="info-cards">
+        <article>
+          <h3>FHA</h3>
+          <p>Uses estimated 2025 FHA guidelines: 500+ credit score, 3.5% down at 580+, 10% down at 500-579, and AUS-style DTI limits.</p>
+        </article>
+        <article>
+          <h3>Conventional</h3>
+          <p>Uses a conservative 660+ score threshold, 5% minimum down payment, and 28% housing / 45% total DTI ratios.</p>
+        </article>
+        <article>
+          <h3>Privacy</h3>
+          <p>No form data is sent to a server. The calculator runs entirely in the browser and does not store personal financial details.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      This calculator provides estimates only. Loan approval, rates, taxes, insurance,
+      and mortgage insurance can vary by lender, location, and borrower profile.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
